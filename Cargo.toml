@@ -1,0 +1,23 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/anytag-core",
+    "crates/anytag-ffi",
+    "crates/anytag-relay"
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+authors = ["Forgata"]
+
+[workspace.lints.rust]
+warnings = { level = "deny", priority = -1 }
+missing_docs = "allow"
+unsafe_code = "deny"
+unused_crate_dependencies = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+undocumented_unsafe_blocks = "warn"
