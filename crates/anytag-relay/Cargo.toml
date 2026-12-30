@@ -1,0 +1,9 @@
+[package]
+name = "anytag-relay"
+version.workspace = true
+license.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[lints]
+workspace = true
