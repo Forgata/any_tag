@@ -10,6 +10,8 @@ pub enum InvalidInputKind {
     ByteLength { expected: usize, actual: usize },
     /// The input representation is malformed.
     MalformedRepresentation,
+    /// The epoch value is too large to be represented.
+    EpochOverflow,
 }
 
 /// Categories of cryptographic material that cannot be used for an operation.
@@ -96,6 +98,7 @@ impl fmt::Display for InvalidInputKind {
                 expected, actual
             ),
             Self::MalformedRepresentation => write!(f, "malformed input"),
+            Self::EpochOverflow => write!(f, "epoch overflow"),
         }
     }
 }
