@@ -8,9 +8,16 @@
 
 mod crypto;
 mod encoding;
+mod error;
 mod identity;
+mod protocol;
 mod reporting;
+mod traits;
 
 // pub mods
-pub mod error;
-pub mod traits;
+pub use error::{
+    CryptoOperationKind, EncodingKind, Error, InvalidInputKind, InvalidKeyMaterialKind, Result,
+    UnsupportedKind,
+};
+pub use protocol::ProtocolId;
+pub use reporting::{Coordinate, LocationFix};
