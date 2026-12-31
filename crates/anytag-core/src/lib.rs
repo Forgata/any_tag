@@ -19,5 +19,6 @@ pub use error::{
     CryptoOperationKind, EncodingKind, Error, InvalidInputKind, InvalidKeyMaterialKind, Result,
     UnsupportedKind,
 };
+pub use identity::EpochCounter;
 pub use protocol::ProtocolId;
 pub use reporting::{Coordinate, LocationFix};
