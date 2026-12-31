@@ -26,3 +26,27 @@
 - Step 7. Verify that all three crates compile and that workspace tests run.
 - Step 8. Commit the foundation.
 -
+
+## M1 objectives
+
+By the end of this milestone, we should have:
+
+1. A working no_std library.
+2. A deliberate module and visibility structure.
+3. A foundational error-handling strategy.
+4. Core domain types.
+5. Clearly defined abstraction boundaries.
+6. Unit and integration testing foundations.
+7. Documentation conventions.
+
+### M1 sequence
+
+Checkpoint Work
+|chekpoint|work|
+|---------|---------------------------|
+|M1.1| no_std library foundation|
+|M1.2 | Module organization and visibility|
+|M1.3| Error model|
+|M1.4| Domain types and invariants|
+|M1.5| Traits and abstraction boundaries|
+|M1.6| Testing and documentation|
