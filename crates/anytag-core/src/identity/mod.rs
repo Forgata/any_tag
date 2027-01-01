@@ -2,7 +2,7 @@
 
 use core::fmt;
 
-use crate::error::{Error, InvalidInputKind, Result};
+use crate::error::{Error, InvalidInputKind, Result, StateTransitionKind};
 
 /// Current position of anyTag key-derivation ratchet
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -24,7 +24,9 @@ impl EpochCounter {
         self.0
             .checked_add(1)
             .map(Self::new)
-            .ok_or(Error::InvalidInput(InvalidInputKind::EpochOverflow))
+            .ok_or(Error::StateTransition(
+                StateTransitionKind::CounterExhausted,
+            ))
     }
 }
 
@@ -123,7 +125,9 @@ mod tests {
 
         assert_eq!(
             epoch.next(),
-            Err(Error::InvalidInput(InvalidInputKind::EpochOverflow))
+            Err(Error::StateTransition(
+                StateTransitionKind::CounterExhausted
+            ))
         );
     }
 
