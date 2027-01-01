@@ -10,8 +10,14 @@ pub enum InvalidInputKind {
     ByteLength { expected: usize, actual: usize },
     /// The input representation is malformed.
     MalformedRepresentation,
-    /// The epoch value is too large to be represented.
-    EpochOverflow,
+}
+
+/// Categories of failures while applying an operation to current state.
+#[non_exhaustive]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum StateTransitionKind {
+    /// A counter has reached the maximum representable value.
+    CounterExhausted,
 }
 
 /// Categories of cryptographic material that cannot be used for an operation.
@@ -73,6 +79,8 @@ pub enum UnsupportedKind {
 pub enum Error {
     /// The caller supplied data that violates an API requirement.
     InvalidInput(InvalidInputKind),
+    /// A valid state transition cannot be completed.
+    StateTransition(StateTransitionKind),
     /// Cryptographic material doesn't satisfy the requirements of the operation.
     InvalidKeyMaterial(InvalidKeyMaterialKind),
     /// A cryptographic operation cannot complete successfully.
@@ -98,7 +106,14 @@ impl fmt::Display for InvalidInputKind {
                 expected, actual
             ),
             Self::MalformedRepresentation => write!(f, "malformed input"),
-            Self::EpochOverflow => write!(f, "epoch overflow"),
+        }
+    }
+}
+
+impl fmt::Display for StateTransitionKind {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::CounterExhausted => write!(f, "counter exhausted"),
         }
     }
 }
@@ -146,6 +161,7 @@ impl fmt::Display for Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::InvalidInput(kind) => write!(f, "invalid input: {}", kind),
+            Self::StateTransition(kind) => write!(f, "state transition error: {}", kind),
             Self::InvalidKeyMaterial(kind) => write!(f, "invalid key material: {}", kind),
             Self::CryptoOperation(kind) => write!(f, "crypto operation error: {}", kind),
             Self::Encoding(kind) => write!(f, "encoding error: {}", kind),
