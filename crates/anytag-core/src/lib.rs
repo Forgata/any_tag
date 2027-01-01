@@ -17,7 +17,7 @@ mod traits;
 // pub mods
 pub use error::{
     CryptoOperationKind, EncodingKind, Error, InvalidInputKind, InvalidKeyMaterialKind, Result,
-    UnsupportedKind,
+    StateTransitionKind, UnsupportedKind,
 };
 pub use identity::{ChainSeed, EpochCounter, PublicAnchor};
 pub use protocol::ProtocolId;
